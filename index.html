@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tres Amapolas — Bed & Breakfast · Bariloche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1e5c38;
+  --green-mid: #2e8a55;
+  --green-light: #4aad72;
+  --dark: #0f2d1c;
+  --bg: #f5faf6;
+  --bg2: #edf5f0;
+  --cream: #fffdf8;
+  --text: #1a2e22;
+  --text-dim: rgba(26,46,34,0.65);
+  --white: #ffffff;
+  --radius: 16px;
+  --shadow: 0 8px 40px rgba(15,45,28,0.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5vw;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(255,253,248,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(15,45,28,.08)}
+.nav-brand img{height:48px;width:auto}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--white);letter-spacing:.02em;transition:opacity .2s}
+nav.scrolled .nav-links a{color:var(--text)}
+.nav-links a:hover{opacity:.7}
+.lang-btn{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:var(--white);padding:5px 14px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;letter-spacing:.06em;transition:all .2s}
+nav.scrolled .lang-btn{border-color:var(--green);color:var(--green)}
+.lang-btn:hover{background:rgba(255,255,255,.15)}
+nav.scrolled .lang-btn:hover{background:var(--green);color:#fff}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://lh3.googleusercontent.com/gps-cs-s/AHVAweo8Bj2ZnhlL4UhzZkk4cFnCVw_EZCI0Pd0vjfdJ3lrF18Z4P_-oUFlvCra4_sLuvNGkLcFWMzqeX0IZpHGK2OKZtSH7Ax7TZEqGdQgH_9DkTeRoLzaybPfb11JlB2sjWiTCpKNvz3nSqBQ=w1920-h1280-k-no');background-size:cover;background-position:center;transform:scale(1.05);transition:transform 8s ease}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,30,18,.45) 0%,rgba(10,30,18,.25) 50%,rgba(10,30,18,.6) 100%)}
+.hero:hover .hero-bg{transform:scale(1)}
+.hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 20px}
+.hero-logo{height:90px;width:auto;margin:0 auto 28px;filter:brightness(0) invert(1)}
+.hero-eyebrow{font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:16px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:400;line-height:1.1;margin-bottom:20px}
+.hero-title em{font-style:italic;color:#a8d5bc}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.78);max-width:480px;margin:0 auto 40px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--green-mid);color:#fff;padding:14px 32px;border-radius:50px;font-weight:500;font-size:.95rem;transition:transform .2s,background .2s;border:none;cursor:pointer}
+.hero-cta:hover{background:var(--green-light);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.hero-scroll span{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:scrollLine 1.8s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(.6);opacity:1}}
+
+/* SECTIONS COMMON */
+section{padding:100px 5vw}
+.section-label{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green-mid);margin-bottom:12px;font-weight:500}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.2;color:var(--dark);margin-bottom:20px}
+.section-text{color:var(--text-dim);max-width:540px;font-size:1rem;line-height:1.75}
+
+/* ABOUT */
+.about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-wrap{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4}
+.about-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.about-img-wrap:hover img{transform:scale(1.04)}
+.about-badge{position:absolute;bottom:24px;right:-20px;background:var(--green);color:#fff;border-radius:12px;padding:18px 22px;text-align:center;box-shadow:var(--shadow)}
+.about-badge strong{display:block;font-family:'Playfair Display',serif;font-size:2rem;line-height:1}
+.about-badge span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.feat-item{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--text-dim)}
+.feat-icon{width:32px;height:32px;background:var(--bg2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+
+/* ROOMS */
+.rooms{background:var(--bg)}
+.rooms-header{text-align:center;margin-bottom:60px}
+.rooms-header .section-text{margin:0 auto}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room-card{border-radius:var(--radius);overflow:hidden;background:var(--cream);box-shadow:0 4px 20px rgba(15,45,28,.07);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.room-card:first-child{grid-column:span 2}
+.room-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.room-img{aspect-ratio:16/10;overflow:hidden}
+.room-card:first-child .room-img{aspect-ratio:16/9}
+.room-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.room-card:hover .room-img img{transform:scale(1.05)}
+.room-info{padding:20px 22px}
+.room-info h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:6px;color:var(--dark)}
+.room-info p{font-size:.83rem;color:var(--text-dim);line-height:1.5}
+
+/* DESAYUNO */
+.desayuno{background:var(--dark);padding:100px 5vw}
+.desayuno-header{text-align:center;margin-bottom:60px}
+.desayuno-header .section-label{color:#7ec99a}
+.desayuno-header .section-title{color:#fff}
+.desayuno-header .section-text{color:rgba(255,255,255,.6);margin:0 auto}
+.desayuno-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.desayuno-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:32px 24px;text-align:center;transition:background .3s,transform .3s}
+.desayuno-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.desayuno-card .icon{font-size:2.2rem;margin-bottom:16px}
+.desayuno-card h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:10px}
+.desayuno-card p{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.6}
+
+/* ENTORNO */
+.entorno{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.entorno-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10}
+.entorno-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.entorno-img:hover img{transform:scale(1.04)}
+.entorno-attractions{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+.attr-item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--cream);border-radius:10px;font-size:.88rem;color:var(--text-dim)}
+.attr-icon{font-size:1.2rem;flex-shrink:0}
+
+/* FULLWIDTH */
+.fullwidth{position:relative;height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.fullwidth-bg{position:absolute;inset:0;background-image:url('https://lh3.googleusercontent.com/gps-cs-s/AHVAweo8Bj2ZnhlL4UhzZkk4cFnCVw_EZCI0Pd0vjfdJ3lrF18Z4P_-oUFlvCra4_sLuvNGkLcFWMzqeX0IZpHGK2OKZtSH7Ax7TZEqGdQgH_9DkTeRoLzaybPfb11JlB2sjWiTCpKNvz3nSqBQ=w1920-h1280-k-no');background-size:cover;background-position:center;background-attachment:fixed}
+.fullwidth-bg::after{content:'';position:absolute;inset:0;background:rgba(10,30,18,.55)}
+.fullwidth-text{position:relative;z-index:2;text-align:center;color:#fff;padding:0 20px}
+.fullwidth-text h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:400;margin-bottom:16px}
+.fullwidth-text p{color:rgba(255,255,255,.72);font-size:1rem;max-width:500px;margin:0 auto}
+
+/* RESERVAS */
+.reservas{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:480px;border-radius:24px;overflow:hidden;margin:0 5vw 80px;box-shadow:var(--shadow)}
+.reservas-info{padding:70px 60px;background:var(--cream)}
+.reservas-info .section-title{margin-bottom:16px}
+.reservas-info .section-text{margin-bottom:36px}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.contact-list li{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text-dim)}
+.contact-list .icon{font-size:1.1rem;flex-shrink:0}
+.reservas-platforms{padding:70px 60px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.platform-link{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:22px 24px;transition:background .2s,transform .2s;cursor:pointer}
+.platform-link:hover{background:rgba(255,255,255,.2);transform:translateX(4px)}
+.platform-link .p-icon{font-size:1.6rem;flex-shrink:0}
+.platform-link .p-text strong{display:block;font-size:1rem;margin-bottom:2px}
+.platform-link .p-text span{font-size:.78rem;opacity:.65}
+.platform-link .p-arrow{margin-left:auto;font-size:1.1rem;opacity:.6}
+
+/* FOOTER */
+.footer{background:#0f2d1c !important;color:#fff;padding:70px 5vw 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand img{height:52px;width:auto;margin-bottom:20px;filter:brightness(0) invert(1)}
+.footer-brand p{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.55) !important}
+.footer-col h5{font-family:'Playfair Display',serif;font-size:1rem;color:#7ec99a !important;margin-bottom:18px;font-weight:400}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{font-size:.85rem;color:rgba(255,255,255,.5) !important;transition:color .2s}
+.footer-col a:hover{color:#fff !important}
+.footer-col li{font-size:.85rem;color:rgba(255,255,255,.5) !important}
+.footer-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin-bottom:28px}
+.footer-copy{text-align:center;font-size:.78rem;color:rgba(255,255,255,.28) !important}
+
+/* REVEAL ANIMATIONS */
+.reveal,.reveal-r{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.reveal{transform:translateY(30px)}
+.reveal-r{transform:translateX(30px)}
+.revealed{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about,.entorno{grid-template-columns:1fr;gap:40px}
+  .rooms-grid{grid-template-columns:1fr 1fr}
+  .room-card:first-child{grid-column:span 2}
+  .desayuno-cards{grid-template-columns:1fr 1fr}
+  .reservas{grid-template-columns:1fr;margin:0 0 0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .about-badge{right:16px}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .rooms-grid{grid-template-columns:1fr}
+  .room-card:first-child{grid-column:span 1}
+  .desayuno-cards{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .reservas-info,.reservas-platforms{padding:40px 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-brand"><img src="logo.png" alt="Tres Amapolas"></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros" data-es="Nosotros" data-en="About">Nosotros</a></li>
+    <li><a href="#habitaciones" data-es="Habitaciones" data-en="Rooms">Habitaciones</a></li>
+    <li><a href="#desayuno" data-es="Desayuno" data-en="Breakfast">Desayuno</a></li>
+    <li><a href="#entorno" data-es="Entorno" data-en="Surroundings">Entorno</a></li>
+    <li><a href="#reservas" data-es="Reservar" data-en="Book Now">Reservar</a></li>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <img src="logo.png" alt="Tres Amapolas" class="hero-logo">
+    <p class="hero-eyebrow" data-es="San Carlos de Bariloche · Patagonia" data-en="San Carlos de Bariloche · Patagonia">San Carlos de Bariloche · Patagonia</p>
+    <h1 class="hero-title" data-es="Un refugio <em>íntimo</em><br>en el corazón andino" data-en="An <em>intimate</em> refuge<br>in the Andean heart">Un refugio <em>íntimo</em><br>en el corazón andino</h1>
+    <p class="hero-sub" data-es="Bed &amp; Breakfast boutique rodeado de bosques, montañas y el lago Nahuel Huapi." data-en="Boutique Bed &amp; Breakfast surrounded by forests, mountains and Lake Nahuel Huapi.">Bed &amp; Breakfast boutique rodeado de bosques, montañas y el lago Nahuel Huapi.</p>
+    <a href="#reservas" class="hero-cta" data-es="Reservar ahora" data-en="Book Now">Reservar ahora</a>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-img-wrap reveal">
+    <img src="https://lh3.googleusercontent.com/p/AF1QipPnuyH-0Yl8jdibrZUy6hwsXiXYGkdzPDVUJ1jl=w900-h1200-k-no" alt="Tres Amapolas terraza" loading="lazy">
+    <div class="about-badge">
+      <strong>B&amp;B</strong>
+      <span data-es="Boutique" data-en="Boutique">Boutique</span>
+    </div>
+  </div>
+  <div class="reveal-r">
+    <p class="section-label" data-es="Nuestra historia" data-en="Our story">Nuestra historia</p>
+    <h2 class="section-title" data-es="Donde la Patagonia<br>te recibe en casa" data-en="Where Patagonia<br>welcomes you home">Donde la Patagonia<br>te recibe en casa</h2>
+    <p class="section-text" data-es="Tres Amapolas es un bed &amp; breakfast con alma propia, enclavado entre los cerros y el lago de Bariloche. Cada rincón fue diseñado para que te sientas como en casa, con el calor de la hospitalidad andina y la magia de la Patagonia a tu alrededor." data-en="Tres Amapolas is a bed &amp; breakfast with its own soul, nestled between the hills and the lake of Bariloche. Every corner was designed to make you feel at home, with the warmth of Andean hospitality and the magic of Patagonia around you.">Tres Amapolas es un bed &amp; breakfast con alma propia, enclavado entre los cerros y el lago de Bariloche. Cada rincón fue diseñado para que te sientas como en casa, con el calor de la hospitalidad andina y la magia de la Patagonia a tu alrededor.</p>
+    <div class="about-features">
+      <div class="feat-item"><div class="feat-icon">🌿</div><span data-es="Entorno natural" data-en="Natural surroundings">Entorno natural</span></div>
+      <div class="feat-item"><div class="feat-icon">🍳</div><span data-es="Desayuno incluido" data-en="Breakfast included">Desayuno incluido</span></div>
+      <div class="feat-item"><div class="feat-icon">🏔️</div><span data-es="Vistas a la montaña" data-en="Mountain views">Vistas a la montaña</span></div>
+      <div class="feat-item"><div class="feat-icon">🛏️</div><span data-es="Habitaciones únicas" data-en="Unique rooms">Habitaciones únicas</span></div>
+      <div class="feat-item"><div class="feat-icon">🔥</div><span data-es="Ambiente acogedor" data-en="Cozy atmosphere">Ambiente acogedor</span></div>
+      <div class="feat-item"><div class="feat-icon">📍</div><span data-es="Ubicación privilegiada" data-en="Prime location">Ubicación privilegiada</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="habitaciones">
+  <div class="rooms-header reveal">
+    <p class="section-label" data-es="Nuestros espacios" data-en="Our spaces">Nuestros espacios</p>
+    <h2 class="section-title" data-es="Habitaciones con carácter" data-en="Rooms with character">Habitaciones con carácter</h2>
+    <p class="section-text" data-es="Cada habitación tiene su propia personalidad, diseñada para ofrecerte confort y estilo en plena naturaleza patagónica." data-en="Each room has its own personality, designed to offer you comfort and style in the heart of Patagonian nature.">Cada habitación tiene su propia personalidad, diseñada para ofrecerte confort y estilo en plena naturaleza patagónica.</p>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/648074201.jpg" alt="Suite Ática" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3 data-es="Suite Ática con Vigas" data-en="Attic Suite with Beams">Suite Ática con Vigas</h3>
+        <p data-es="Espacio amplio y luminoso con techos de vigas, vista panorámica y decoración en madera natural." data-en="Spacious and bright space with beam ceilings, panoramic views and natural wood decor.">Espacio amplio y luminoso con techos de vigas, vista panorámica y decoración en madera natural.</p>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/816704890.jpg" alt="Ática Hortensias" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3 data-es="Ática Hortensias" data-en="Hydrangea Attic">Ática Hortensias</h3>
+        <p data-es="Encantadora habitación abuhardillada con flores de temporada y vistas al jardín." data-en="Charming attic room with seasonal flowers and garden views.">Encantadora habitación abuhardillada con flores de temporada y vistas al jardín.</p>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/648061620.jpg" alt="Twin Clásica" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3 data-es="Twin Clásica Madera" data-en="Classic Wood Twin">Twin Clásica Madera</h3>
+        <p data-es="Habitación doble en madera oscura de estilo serrano, cálida y acogedora." data-en="Double room in dark mountain-style wood, warm and welcoming.">Habitación doble en madera oscura de estilo serrano, cálida y acogedora.</p>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/816704737.jpg" alt="Doble Vista Serrana" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3 data-es="Doble Vista Serrana" data-en="Mountain View Double">Doble Vista Serrana</h3>
+        <p data-es="Perfecta para disfrutar del amanecer entre los cerros desde la comodidad de tu cama." data-en="Perfect to enjoy sunrise among the hills from the comfort of your bed.">Perfecta para disfrutar del amanecer entre los cerros desde la comodidad de tu cama.</p>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/816704874.jpg" alt="Twin Abuhardillada" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3 data-es="Twin Abuhardillada" data-en="Attic Twin Room">Twin Abuhardillada</h3>
+        <p data-es="Dos camas individuales bajo el tejado con luz natural y ambiente íntimo." data-en="Two single beds under the roof with natural light and intimate ambiance.">Dos camas individuales bajo el tejado con luz natural y ambiente íntimo.</p>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/648074216.jpg" alt="Doble Clásica" loading="lazy">
+      </div>
+      <div class="room-info">
+        <h3 data-es="Doble Clásica Blanca" data-en="Classic White Double">Doble Clásica Blanca</h3>
+        <p data-es="Habitación luminosa en tonos blancos y naturales, elegante y tranquila." data-en="Bright room in white and natural tones, elegant and peaceful.">Habitación luminosa en tonos blancos y naturales, elegante y tranquila.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESAYUNO -->
+<section class="desayuno" id="desayuno">
+  <div class="desayuno-header reveal">
+    <p class="section-label" data-es="Cada mañana" data-en="Every morning">Cada mañana</p>
+    <h2 class="section-title" data-es="El desayuno que mereces" data-en="The breakfast you deserve">El desayuno que mereces</h2>
+    <p class="section-text" data-es="Comenzá el día con un desayuno casero y abundante, preparado con productos locales y mucho cariño. Incluido en tu estadía." data-en="Start your day with a hearty homemade breakfast, prepared with local products and lots of love. Included in your stay.">Comenzá el día con un desayuno casero y abundante, preparado con productos locales y mucho cariño. Incluido en tu estadía.</p>
+  </div>
+  <div class="desayuno-cards">
+    <div class="desayuno-card reveal">
+      <div class="icon">🥐</div>
+      <h4 data-es="Panadería artesanal" data-en="Artisan bakery">Panadería artesanal</h4>
+      <p data-es="Medialunas, facturas y pan casero recién horneados cada mañana." data-en="Croissants, pastries and homemade bread freshly baked every morning.">Medialunas, facturas y pan casero recién horneados cada mañana.</p>
+    </div>
+    <div class="desayuno-card reveal">
+      <div class="icon">🍓</div>
+      <h4 data-es="Frutas frescas" data-en="Fresh fruits">Frutas frescas</h4>
+      <p data-es="Frutas de temporada, mermeladas y dulces regionales de producción local." data-en="Seasonal fruits, jams and regional preserves from local production.">Frutas de temporada, mermeladas y dulces regionales de producción local.</p>
+    </div>
+    <div class="desayuno-card reveal">
+      <div class="icon">🧀</div>
+      <h4 data-es="Tabla de fiambres" data-en="Charcuterie board">Tabla de fiambres</h4>
+      <p data-es="Quesos y embutidos artesanales de la región patagónica." data-en="Artisan cheeses and cold cuts from the Patagonian region.">Quesos y embutidos artesanales de la región patagónica.</p>
+    </div>
+    <div class="desayuno-card reveal">
+      <div class="icon">☕</div>
+      <h4 data-es="Bebidas calientes" data-en="Hot beverages">Bebidas calientes</h4>
+      <p data-es="Café de especialidad, té, mate y chocolate caliente para empezar el día." data-en="Specialty coffee, tea, mate and hot chocolate to start the day.">Café de especialidad, té, mate y chocolate caliente para empezar el día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENTORNO -->
+<section class="entorno" id="entorno">
+  <div class="reveal">
+    <p class="section-label" data-es="La Patagonia te espera" data-en="Patagonia awaits you">La Patagonia te espera</p>
+    <h2 class="section-title" data-es="Naturaleza en<br>estado puro" data-en="Nature in its<br>purest form">Naturaleza en<br>estado puro</h2>
+    <p class="section-text" data-es="A minutos del centro de Bariloche, rodeado de lagos, montañas y bosques de lenga. La aventura y la tranquilidad conviven en perfecta armonía." data-en="Minutes from downtown Bariloche, surrounded by lakes, mountains and lenga forests. Adventure and tranquility coexist in perfect harmony.">A minutos del centro de Bariloche, rodeado de lagos, montañas y bosques de lenga. La aventura y la tranquilidad conviven en perfecta armonía.</p>
+    <div class="entorno-attractions">
+      <div class="attr-item"><span class="attr-icon">🏔️</span><span data-es="Cerro Catedral — esquí y trekking" data-en="Cerro Catedral — skiing and trekking">Cerro Catedral — esquí y trekking</span></div>
+      <div class="attr-item"><span class="attr-icon">🚣</span><span data-es="Lago Nahuel Huapi — navegación y playas" data-en="Lake Nahuel Huapi — navigation and beaches">Lago Nahuel Huapi — navegación y playas</span></div>
+      <div class="attr-item"><span class="attr-icon">🌲</span><span data-es="Parque Nacional Nahuel Huapi" data-en="Nahuel Huapi National Park">Parque Nacional Nahuel Huapi</span></div>
+      <div class="attr-item"><span class="attr-icon">🍫</span><span data-es="Centro de Bariloche — chocolate y gastronomía" data-en="Bariloche center — chocolate and gastronomy">Centro de Bariloche — chocolate y gastronomía</span></div>
+    </div>
+  </div>
+  <div class="entorno-img reveal-r">
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo8Bj2ZnhlL4UhzZkk4cFnCVw_EZCI0Pd0vjfdJ3lrF18Z4P_-oUFlvCra4_sLuvNGkLcFWMzqeX0IZpHGK2OKZtSH7Ax7TZEqGdQgH_9DkTeRoLzaybPfb11JlB2sjWiTCpKNvz3nSqBQ=w1920-h1280-k-no" alt="Bariloche landscape" loading="lazy">
+  </div>
+</section>
+
+<!-- FULLWIDTH -->
+<div class="fullwidth">
+  <div class="fullwidth-bg"></div>
+  <div class="fullwidth-text reveal">
+    <h2 data-es="Despertá con los Andes frente a ti" data-en="Wake up with the Andes before you">Despertá con los Andes frente a ti</h2>
+    <p data-es="Cada día en Tres Amapolas es una nueva razón para enamorarse de la Patagonia." data-en="Every day at Tres Amapolas is a new reason to fall in love with Patagonia.">Cada día en Tres Amapolas es una nueva razón para enamorarse de la Patagonia.</p>
+  </div>
+</div>
+
+<!-- RESERVAS -->
+<section style="padding:80px 0 0;background:var(--bg)" id="reservas">
+  <div class="reservas">
+    <div class="reservas-info">
+      <p class="section-label" data-es="Reservá tu estadía" data-en="Book your stay">Reservá tu estadía</p>
+      <h2 class="section-title" data-es="Hacé tu reserva" data-en="Make your booking">Hacé tu reserva</h2>
+      <p class="section-text" data-es="Elegí la plataforma de tu preferencia para ver disponibilidad y confirmar tu reserva con total seguridad." data-en="Choose your preferred platform to check availability and confirm your reservation with complete security.">Elegí la plataforma de tu preferencia para ver disponibilidad y confirmar tu reserva con total seguridad.</p>
+      <ul class="contact-list">
+        <li><span class="icon">📍</span><span data-es="San Carlos de Bariloche, Río Negro, Argentina" data-en="San Carlos de Bariloche, Río Negro, Argentina">San Carlos de Bariloche, Río Negro, Argentina</span></li>
+        <li><span class="icon">✉️</span><span>airmateai@gmail.com</span></li>
+        <li><span class="icon">🏔️</span><span data-es="A 5 min del centro de Bariloche" data-en="5 min from Bariloche center">A 5 min del centro de Bariloche</span></li>
+      </ul>
+    </div>
+    <div class="reservas-platforms reveal-r" style="background:#1e5c38;">
+      <p style="color:#a8d5bc;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;margin-bottom:8px;" data-es="Plataformas" data-en="Platforms">Plataformas</p>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;color:#ffffff;margin-bottom:28px;" data-es="Reservar ahora" data-en="Book Now">Reservar ahora</h3>
+      <a href="https://www.booking.com/searchresults.html?ss=Tres+Amapolas+Bariloche" target="_blank" class="platform-link">
+        <span class="p-icon">🏨</span>
+        <div class="p-text" style="color:#ffffff;">
+          <strong style="color:#ffffff;">Booking.com</strong>
+          <span style="color:rgba(255,255,255,0.65);" data-es="Reserva segura y flexible" data-en="Safe and flexible booking">Reserva segura y flexible</span>
+        </div>
+        <span class="p-arrow" style="color:#ffffff;">→</span>
+      </a>
+      <a href="https://www.airbnb.com/s/Bariloche--Argentina/homes?query=Tres%20Amapolas" target="_blank" class="platform-link">
+        <span class="p-icon">🏠</span>
+        <div class="p-text" style="color:#ffffff;">
+          <strong style="color:#ffffff;">Airbnb</strong>
+          <span style="color:rgba(255,255,255,0.65);" data-es="Experiencia única garantizada" data-en="Unique experience guaranteed">Experiencia única garantizada</span>
+        </div>
+        <span class="p-arrow" style="color:#ffffff;">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Tres Amapolas">
+      <p data-es="Bed &amp; Breakfast boutique en el corazón de la Patagonia andina. Un refugio íntimo entre bosques, montañas y el lago Nahuel Huapi." data-en="Boutique Bed &amp; Breakfast in the heart of the Andean Patagonia. An intimate refuge among forests, mountains and Lake Nahuel Huapi.">Bed &amp; Breakfast boutique en el corazón de la Patagonia andina. Un refugio íntimo entre bosques, montañas y el lago Nahuel Huapi.</p>
+    </div>
+    <div class="footer-col">
+      <h5 data-es="Navegación" data-en="Navigation">Navegación</h5>
+      <ul>
+        <li><a href="#nosotros" data-es="Nosotros" data-en="About us">Nosotros</a></li>
+        <li><a href="#habitaciones" data-es="Habitaciones" data-en="Rooms">Habitaciones</a></li>
+        <li><a href="#desayuno" data-es="Desayuno" data-en="Breakfast">Desayuno</a></li>
+        <li><a href="#entorno" data-es="Entorno" data-en="Surroundings">Entorno</a></li>
+        <li><a href="#reservas" data-es="Reservar" data-en="Book Now">Reservar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 data-es="Contacto" data-en="Contact">Contacto</h5>
+      <ul>
+        <li data-es="San Carlos de Bariloche" data-en="San Carlos de Bariloche">San Carlos de Bariloche</li>
+        <li data-es="Río Negro, Argentina" data-en="Río Negro, Argentina">Río Negro, Argentina</li>
+        <li>airmateai@gmail.com</li>
+        <li><a href="https://www.booking.com/searchresults.html?ss=Tres+Amapolas+Bariloche" target="_blank">Booking.com</a></li>
+        <li><a href="https://www.airbnb.com/s/Bariloche--Argentina/homes?query=Tres%20Amapolas" target="_blank">Airbnb</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy" data-es="© 2024 Tres Amapolas Bed &amp; Breakfast · Bariloche, Patagonia · Todos los derechos reservados" data-en="© 2024 Tres Amapolas Bed &amp; Breakfast · Bariloche, Patagonia · All rights reserved">© 2024 Tres Amapolas Bed &amp; Breakfast · Bariloche, Patagonia · Todos los derechos reservados</p>
+</footer>
+
+<script>
+// NAV scroll effect
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-r').forEach(el => observer.observe(el));
+
+// Language toggle
+let lang = 'es';
+function toggleLang() {
+  lang = lang === 'es' ? 'en' : 'es';
+  document.getElementById('langBtn').textContent = lang === 'es' ? 'EN' : 'ES';
+  document.querySelectorAll('[data-es]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) el.innerHTML = val;
+  });
+}
+</script>
+</body>
+</html>
